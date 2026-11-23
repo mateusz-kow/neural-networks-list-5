@@ -17,14 +17,12 @@ if torch.cuda.is_available():
 def get_cifar10_loaders(batch_size: int = 128, val_size: int = 5000):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # Pobieramy surowe dane bez transformacji w locie
     raw_train = datasets.CIFAR10(root="./data", train=True, download=True)
     raw_test = datasets.CIFAR10(root="./data", train=False, download=True)
 
     mean = torch.tensor([0.4914, 0.4822, 0.4465], device=device).view(1, 3, 1, 1)
     std = torch.tensor([0.2470, 0.2435, 0.2616], device=device).view(1, 3, 1, 1)
 
-    # Konwersja całego zbioru (50 000 obrazów) na raz na GPU - trwa ułamek sekundy
     X_full = (
         torch.tensor(raw_train.data, dtype=torch.float32, device=device)
         .permute(0, 3, 1, 2)
@@ -41,7 +39,6 @@ def get_cifar10_loaders(batch_size: int = 128, val_size: int = 5000):
     X_test = (X_test - mean) / std
     y_test = torch.tensor(raw_test.targets, dtype=torch.long, device=device)
 
-    # Powtarzalny podział na train i val
     generator = torch.Generator().manual_seed(42)
     indices = torch.randperm(len(X_full), generator=generator)
     val_idx, train_idx = indices[:val_size], indices[val_size:]
@@ -50,7 +47,6 @@ def get_cifar10_loaders(batch_size: int = 128, val_size: int = 5000):
     val_dataset = TensorDataset(X_full[val_idx], y_full[val_idx])
     test_dataset = TensorDataset(X_test, y_test)
 
-    # num_workers=0, bo dane już są w pamięci VRAM GPU!
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
     test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)

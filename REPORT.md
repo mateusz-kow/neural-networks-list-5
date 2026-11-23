@@ -10,36 +10,90 @@ Autor: Mateusz Kowalski 280543
 
 ### Implementacja
 
-mateusz@mateusz-Aspire-AL16-54P:~/projects/neural-networks-list-5$ uv run main
+#### 1A
 
---- Eksperyment: 1. Mała CNN (2 warstwy: 16->32, k=3) | Urządzenie: cpu ---
-Epoka 01/25 (15.6s) | Train Loss: 1.4654 (Acc: 0.4734) | Val Loss: 1.2619 (Acc: 0.5540, F1: 0.5553)
-Epoka 05/25 (12.8s) | Train Loss: 0.7556 (Acc: 0.7368) | Val Loss: 0.9353 (Acc: 0.6786, F1: 0.6770)
-Epoka 10/25 (14.2s) | Train Loss: 0.3528 (Acc: 0.8794) | Val Loss: 1.0484 (Acc: 0.6936, F1: 0.6960)
-Epoka 15/25 (12.3s) | Train Loss: 0.0984 (Acc: 0.9687) | Val Loss: 1.5408 (Acc: 0.6816, F1: 0.6777)
-Epoka 20/25 (11.8s) | Train Loss: 0.0614 (Acc: 0.9798) | Val Loss: 2.1038 (Acc: 0.6818, F1: 0.6784)
-Epoka 25/25 (10.8s) | Train Loss: 0.0425 (Acc: 0.9856) | Val Loss: 2.4158 (Acc: 0.6758, F1: 0.6753)
+![](plots/1a.png)
 
---- Eksperyment: 2. Głębsza CNN (3 warstwy: 32->64->128, k=3) | Urządzenie: cpu ---
-Epoka 01/25 (22.7s) | Train Loss: 1.4333 (Acc: 0.4786) | Val Loss: 1.1492 (Acc: 0.5906, F1: 0.5778)
-Epoka 05/25 (28.7s) | Train Loss: 0.6063 (Acc: 0.7902) | Val Loss: 0.7749 (Acc: 0.7242, F1: 0.7236)
-Epoka 10/25 (27.0s) | Train Loss: 0.2110 (Acc: 0.9259) | Val Loss: 0.9272 (Acc: 0.7436, F1: 0.7430)
-Epoka 15/25 (26.6s) | Train Loss: 0.0850 (Acc: 0.9712) | Val Loss: 1.4082 (Acc: 0.7338, F1: 0.7345)
-Epoka 20/25 (26.7s) | Train Loss: 0.0644 (Acc: 0.9778) | Val Loss: 1.7545 (Acc: 0.7468, F1: 0.7441)
-Epoka 25/25 (26.3s) | Train Loss: 0.0517 (Acc: 0.9821) | Val Loss: 2.0743 (Acc: 0.7264, F1: 0.7268)
+--- Eksperyment: 1. Mała CNN (2 warstwy: 16->32, k=3) | Urządzenie: cuda ---
+Epoka 01/25 (1.29s) | Train Loss: 1.4484 (Acc: 0.4795) | Val Loss: 1.2046 (Acc: 0.5720, F1: 0.5604)
+Epoka 05/25 (1.19s) | Train Loss: 0.7448 (Acc: 0.7366) | Val Loss: 0.8675 (Acc: 0.6940, F1: 0.6918)
+Epoka 10/25 (1.45s) | Train Loss: 0.3360 (Acc: 0.8848) | Val Loss: 0.9706 (Acc: 0.7096, F1: 0.7081)
+Epoka 15/25 (1.24s) | Train Loss: 0.0981 (Acc: 0.9696) | Val Loss: 1.4301 (Acc: 0.7134, F1: 0.7132)
+Epoka 20/25 (1.32s) | Train Loss: 0.0520 (Acc: 0.9836) | Val Loss: 1.8399 (Acc: 0.7054, F1: 0.7020)
+Epoka 25/25 (1.18s) | Train Loss: 0.0358 (Acc: 0.9884) | Val Loss: 2.2340 (Acc: 0.7034, F1: 0.6983)
 
---- Eksperyment: 3. Szeroka CNN (3 warstwy: 64->128->256, k=3) | Urządzenie: cpu ---
-Epoka 01/25 (63.8s) | Train Loss: 1.3738 (Acc: 0.5024) | Val Loss: 1.0953 (Acc: 0.6060, F1: 0.5884)
-Epoka 05/25 (71.0s) | Train Loss: 0.4365 (Acc: 0.8448) | Val Loss: 0.7018 (Acc: 0.7688, F1: 0.7677)
-Epoka 10/25 (68.6s) | Train Loss: 0.0962 (Acc: 0.9661) | Val Loss: 1.0014 (Acc: 0.7742, F1: 0.7743)
-Epoka 15/25 (71.9s) | Train Loss: 0.0607 (Acc: 0.9788) | Val Loss: 1.4517 (Acc: 0.7618, F1: 0.7613)
-Epoka 20/25 (71.6s) | Train Loss: 0.0304 (Acc: 0.9900) | Val Loss: 1.6469 (Acc: 0.7690, F1: 0.7684)
-Epoka 25/25 (74.8s) | Train Loss: 0.0538 (Acc: 0.9826) | Val Loss: 1.6981 (Acc: 0.7660, F1: 0.7622)
+--- Eksperyment: 2. Głębsza CNN (3 warstwy: 32->64->128, k=3) | Urządzenie: cuda ---
+Epoka 01/25 (2.01s) | Train Loss: 1.4425 (Acc: 0.4737) | Val Loss: 1.1587 (Acc: 0.5914, F1: 0.5828)
+Epoka 05/25 (2.00s) | Train Loss: 0.5917 (Acc: 0.7925) | Val Loss: 0.7287 (Acc: 0.7510, F1: 0.7516)
+Epoka 10/25 (2.00s) | Train Loss: 0.2015 (Acc: 0.9294) | Val Loss: 0.8862 (Acc: 0.7616, F1: 0.7585)
+Epoka 15/25 (2.21s) | Train Loss: 0.0825 (Acc: 0.9709) | Val Loss: 1.4066 (Acc: 0.7366, F1: 0.7337)
+Epoka 20/25 (2.06s) | Train Loss: 0.0580 (Acc: 0.9796) | Val Loss: 1.5900 (Acc: 0.7590, F1: 0.7568)
+Epoka 25/25 (2.01s) | Train Loss: 0.0558 (Acc: 0.9810) | Val Loss: 1.7444 (Acc: 0.7534, F1: 0.7520)
 
---- Eksperyment: 4. Większy filtr (3 warstwy: 32->64->128, k=5) | Urządzenie: cpu ---
-Epoka 01/25 (37.1s) | Train Loss: 1.4274 (Acc: 0.4825) | Val Loss: 1.1146 (Acc: 0.6022, F1: 0.5966)
-Epoka 05/25 (38.2s) | Train Loss: 0.5018 (Acc: 0.8229) | Val Loss: 0.7439 (Acc: 0.7412, F1: 0.7394)
-Epoka 10/25 (36.7s) | Train Loss: 0.1266 (Acc: 0.9559) | Val Loss: 1.0727 (Acc: 0.7436, F1: 0.7433)
+--- Eksperyment: 3. Szeroka CNN (3 warstwy: 64->128->256, k=3) | Urządzenie: cuda ---
+Epoka 01/25 (3.83s) | Train Loss: 1.3576 (Acc: 0.5097) | Val Loss: 1.0259 (Acc: 0.6450, F1: 0.6376)
+Epoka 05/25 (3.83s) | Train Loss: 0.4318 (Acc: 0.8508) | Val Loss: 0.7263 (Acc: 0.7686, F1: 0.7678)
+Epoka 10/25 (3.73s) | Train Loss: 0.1003 (Acc: 0.9649) | Val Loss: 1.0382 (Acc: 0.7696, F1: 0.7677)
+Epoka 15/25 (3.77s) | Train Loss: 0.0552 (Acc: 0.9806) | Val Loss: 1.5053 (Acc: 0.7636, F1: 0.7632)
+Epoka 20/25 (3.71s) | Train Loss: 0.0545 (Acc: 0.9812) | Val Loss: 1.5203 (Acc: 0.7692, F1: 0.7658)
+Epoka 25/25 (3.79s) | Train Loss: 0.0554 (Acc: 0.9819) | Val Loss: 1.8094 (Acc: 0.7576, F1: 0.7555)
+
+--- Eksperyment: 4. Większy filtr (3 warstwy: 32->64->128, k=5) | Urządzenie: cuda ---
+Epoka 01/25 (3.39s) | Train Loss: 1.4535 (Acc: 0.4728) | Val Loss: 1.1839 (Acc: 0.5822, F1: 0.5745)
+Epoka 05/25 (3.40s) | Train Loss: 0.5161 (Acc: 0.8188) | Val Loss: 0.7790 (Acc: 0.7414, F1: 0.7417)
+Epoka 10/25 (3.46s) | Train Loss: 0.1345 (Acc: 0.9520) | Val Loss: 1.1915 (Acc: 0.7466, F1: 0.7459)
+Epoka 15/25 (3.36s) | Train Loss: 0.0837 (Acc: 0.9718) | Val Loss: 1.4695 (Acc: 0.7472, F1: 0.7450)
+Epoka 20/25 (3.37s) | Train Loss: 0.0761 (Acc: 0.9743) | Val Loss: 1.7661 (Acc: 0.7358, F1: 0.7347)
+Epoka 25/25 (3.51s) | Train Loss: 0.0610 (Acc: 0.9806) | Val Loss: 1.9251 (Acc: 0.7412, F1: 0.7408)
+
+#### 1B
+
+![](plots/1b.png)
+
+--- Eksperyment: Baza (Overfit: 64->128->256) | Urządzenie: cuda ---
+Epoka 01/25 (3.73s) | Train Loss: 1.3804 (Acc: 0.5013) | Val Loss: 1.0991 (Acc: 0.6178, F1: 0.6070)
+Epoka 05/25 (3.73s) | Train Loss: 0.4635 (Acc: 0.8373) | Val Loss: 0.6950 (Acc: 0.7642, F1: 0.7607)
+Epoka 10/25 (3.82s) | Train Loss: 0.1120 (Acc: 0.9601) | Val Loss: 1.0419 (Acc: 0.7656, F1: 0.7617)
+Epoka 15/25 (3.73s) | Train Loss: 0.0614 (Acc: 0.9788) | Val Loss: 1.5191 (Acc: 0.7588, F1: 0.7570)
+Epoka 20/25 (3.83s) | Train Loss: 0.0501 (Acc: 0.9831) | Val Loss: 1.6656 (Acc: 0.7634, F1: 0.7623)
+Epoka 25/25 (3.71s) | Train Loss: 0.0353 (Acc: 0.9876) | Val Loss: 1.9539 (Acc: 0.7576, F1: 0.7563)
+
+--- Eksperyment: + Dropout (0.5) | Urządzenie: cuda ---
+Epoka 01/25 (3.75s) | Train Loss: 1.4951 (Acc: 0.4560) | Val Loss: 1.1326 (Acc: 0.5990, F1: 0.5947)
+Epoka 05/25 (3.85s) | Train Loss: 0.6579 (Acc: 0.7724) | Val Loss: 0.6836 (Acc: 0.7654, F1: 0.7634)
+Epoka 10/25 (3.72s) | Train Loss: 0.3317 (Acc: 0.8806) | Val Loss: 0.7448 (Acc: 0.7744, F1: 0.7721)
+Epoka 15/25 (3.84s) | Train Loss: 0.1931 (Acc: 0.9289) | Val Loss: 0.9062 (Acc: 0.7764, F1: 0.7754)
+Epoka 20/25 (3.72s) | Train Loss: 0.1447 (Acc: 0.9479) | Val Loss: 1.0340 (Acc: 0.7838, F1: 0.7832)
+Epoka 25/25 (3.82s) | Train Loss: 0.1138 (Acc: 0.9599) | Val Loss: 1.1744 (Acc: 0.7858, F1: 0.7864)
+
+--- Eksperyment: + AdamW (weight_decay=1e-2) | Urządzenie: cuda ---
+Epoka 01/25 (3.77s) | Train Loss: 1.3564 (Acc: 0.5107) | Val Loss: 1.0083 (Acc: 0.6438, F1: 0.6341)
+Epoka 05/25 (3.74s) | Train Loss: 0.4152 (Acc: 0.8555) | Val Loss: 0.6960 (Acc: 0.7656, F1: 0.7660)
+Epoka 10/25 (3.84s) | Train Loss: 0.0827 (Acc: 0.9710) | Val Loss: 1.0730 (Acc: 0.7772, F1: 0.7753)
+Epoka 15/25 (3.73s) | Train Loss: 0.0652 (Acc: 0.9785) | Val Loss: 1.2591 (Acc: 0.7738, F1: 0.7723)
+Epoka 20/25 (3.84s) | Train Loss: 0.0570 (Acc: 0.9804) | Val Loss: 1.3408 (Acc: 0.7680, F1: 0.7686)
+Epoka 25/25 (3.73s) | Train Loss: 0.0370 (Acc: 0.9874) | Val Loss: 1.6895 (Acc: 0.7676, F1: 0.7664)
+
+--- Eksperyment: + BatchNorm2d | Urządzenie: cuda ---
+Epoka 01/25 (4.23s) | Train Loss: 1.2770 (Acc: 0.5383) | Val Loss: 1.0531 (Acc: 0.6306, F1: 0.6192)
+Epoka 05/25 (4.32s) | Train Loss: 0.4789 (Acc: 0.8319) | Val Loss: 0.6837 (Acc: 0.7734, F1: 0.7719)
+Epoka 10/25 (4.26s) | Train Loss: 0.1422 (Acc: 0.9511) | Val Loss: 0.8764 (Acc: 0.7776, F1: 0.7787)
+Epoka 15/25 (4.22s) | Train Loss: 0.0858 (Acc: 0.9694) | Val Loss: 0.8209 (Acc: 0.8148, F1: 0.8152)
+Epoka 20/25 (4.27s) | Train Loss: 0.0467 (Acc: 0.9840) | Val Loss: 1.1132 (Acc: 0.8068, F1: 0.8041)
+Epoka 25/25 (4.28s) | Train Loss: 0.0397 (Acc: 0.9867) | Val Loss: 1.1735 (Acc: 0.7960, F1: 0.7976)
+
+--- Eksperyment: Wszystko razem (BN + Dropout 0.4 + AdamW) | Urządzenie: cuda ---
+Epoka 01/25 (4.27s) | Train Loss: 1.4435 (Acc: 0.4758) | Val Loss: 1.1514 (Acc: 0.5974, F1: 0.5973)
+Epoka 05/25 (4.24s) | Train Loss: 0.7062 (Acc: 0.7537) | Val Loss: 0.8050 (Acc: 0.7360, F1: 0.7375)
+Epoka 10/25 (4.24s) | Train Loss: 0.4193 (Acc: 0.8533) | Val Loss: 0.7124 (Acc: 0.7704, F1: 0.7694)
+Epoka 15/25 (4.33s) | Train Loss: 0.2453 (Acc: 0.9127) | Val Loss: 0.6718 (Acc: 0.8068, F1: 0.8063)
+Epoka 20/25 (4.23s) | Train Loss: 0.1437 (Acc: 0.9490) | Val Loss: 0.7580 (Acc: 0.8078, F1: 0.8045)
+Epoka 25/25 (4.24s) | Train Loss: 0.1087 (Acc: 0.9623) | Val Loss: 0.8701 (Acc: 0.8056, F1: 0.8048)
+
+#### Finalna ocena najlepszego modelu na zbiorze testowym
+
+WYNIK NA ZBIORZE TESTOWYM (Najlepsza CNN): Loss=0.8669, Acc=0.7966, F1=0.7987
+Zapisano najepszy model
 
 ### Baseline CIFAR-10 (wykonany w ramach listy 4)
 
