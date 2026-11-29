@@ -129,6 +129,67 @@ Epoka 14/15 (8.1s) | Train Loss: 0.9396 | Test Loss: 1.1758 | Test Acc: 0.5830 |
 
 Epoka 15/15 (8.3s) | Train Loss: 0.9330 | Test Loss: 1.1750 | Test Acc: 0.5841 | Macro F1: 0.5821
 
+### 2A
+
+![](plots/2a.png)
+
+--- Eksperyment: 1. ResNet18 - Frozen backbone | Arch: resnet18 | Strategia: frozen ---
+
+Epoka 01/10 (34.18s) | Train Loss: 1.0886 (Acc: 0.6435) | Val Loss: 0.7089 (Acc: 0.7663, F1: 0.7629)
+Epoka 02/10 (34.49s) | Train Loss: 0.7549 (Acc: 0.7419) | Val Loss: 0.6441 (Acc: 0.7837, F1: 0.7840)
+Epoka 04/10 (33.68s) | Train Loss: 0.6540 (Acc: 0.7736) | Val Loss: 0.6182 (Acc: 0.7913, F1: 0.7925)
+Epoka 06/10 (33.61s) | Train Loss: 0.6113 (Acc: 0.7898) | Val Loss: 0.5802 (Acc: 0.8043, F1: 0.8037)
+Epoka 08/10 (33.78s) | Train Loss: 0.5774 (Acc: 0.8002) | Val Loss: 0.5843 (Acc: 0.7963, F1: 0.7952)
+Epoka 10/10 (33.62s) | Train Loss: 0.5582 (Acc: 0.8069) | Val Loss: 0.5879 (Acc: 0.7977, F1: 0.7989)
+
+
+--- Eksperyment: 2. ResNet18 - Two-stage unfreeze | Arch: resnet18 | Strategia: two_stage ---
+
+Epoka 01/10 (32.78s) | Train Loss: 1.0886 (Acc: 0.6435) | Val Loss: 0.7089 (Acc: 0.7663, F1: 0.7629)
+Epoka 02/10 (33.86s) | Train Loss: 0.7549 (Acc: 0.7419) | Val Loss: 0.6441 (Acc: 0.7837, F1: 0.7840)
+  [Epoka 4] Odmrażanie ekstraktora cech i obniżenie LR do 1e-4...
+Epoka 04/10 (55.93s) | Train Loss: 0.4017 (Acc: 0.8669) | Val Loss: 0.2647 (Acc: 0.9053, F1: 0.9052)
+Epoka 06/10 (53.28s) | Train Loss: 0.0633 (Acc: 0.9798) | Val Loss: 0.2828 (Acc: 0.9143, F1: 0.9139)
+Epoka 08/10 (53.28s) | Train Loss: 0.0552 (Acc: 0.9812) | Val Loss: 0.3433 (Acc: 0.9080, F1: 0.9074)
+Epoka 10/10 (53.32s) | Train Loss: 0.0366 (Acc: 0.9871) | Val Loss: 0.3026 (Acc: 0.9243, F1: 0.9238)
+
+
+--- Eksperyment: 3. ResNet18 - Diff LR + Warmup | Arch: resnet18 | Strategia: diff_lr_warmup ---
+
+Epoka 01/10 (53.18s) | Train Loss: 1.3476 (Acc: 0.5887) | Val Loss: 0.6075 (Acc: 0.8220, F1: 0.8199)
+Epoka 02/10 (52.97s) | Train Loss: 0.3834 (Acc: 0.8741) | Val Loss: 0.2581 (Acc: 0.9140, F1: 0.9140)
+Epoka 04/10 (52.57s) | Train Loss: 0.0912 (Acc: 0.9701) | Val Loss: 0.3760 (Acc: 0.8927, F1: 0.8933)
+Epoka 06/10 (52.80s) | Train Loss: 0.0549 (Acc: 0.9818) | Val Loss: 0.3037 (Acc: 0.9207, F1: 0.9199)
+Epoka 08/10 (52.04s) | Train Loss: 0.0557 (Acc: 0.9817) | Val Loss: 0.3249 (Acc: 0.9113, F1: 0.9106)
+Epoka 10/10 (52.21s) | Train Loss: 0.0301 (Acc: 0.9903) | Val Loss: 0.3575 (Acc: 0.9167, F1: 0.9161)
+
+
+--- Eksperyment: 4. MobileNetV3 - Diff LR + Warmup | Arch: mobilenet_v3_small | Strategia: diff_lr_warmup ---
+
+Epoka 01/10 (35.76s) | Train Loss: 1.5948 (Acc: 0.5610) | Val Loss: 1.2186 (Acc: 0.6780, F1: 0.6688)
+Epoka 02/10 (33.84s) | Train Loss: 0.4887 (Acc: 0.8443) | Val Loss: 0.4445 (Acc: 0.8467, F1: 0.8457)
+Epoka 04/10 (33.39s) | Train Loss: 0.1632 (Acc: 0.9463) | Val Loss: 0.2383 (Acc: 0.9210, F1: 0.9206)
+Epoka 06/10 (34.14s) | Train Loss: 0.0656 (Acc: 0.9786) | Val Loss: 0.2708 (Acc: 0.9183, F1: 0.9180)
+Epoka 08/10 (34.66s) | Train Loss: 0.0329 (Acc: 0.9899) | Val Loss: 0.2955 (Acc: 0.9203, F1: 0.9198)
+Epoka 10/10 (34.44s) | Train Loss: 0.0205 (Acc: 0.9939) | Val Loss: 0.3243 (Acc: 0.9197, F1: 0.9199)
+
+### 2B
+
+![](plots/2b.png)
+
+--- Eksperyment: ResNet18 (32x32, bez przeskalowania) | Arch: resnet18 | Strategia: diff_lr_warmup ---
+
+Epoka 01/10 (7.29s) | Train Loss: 2.1775 (Acc: 0.2165) | Val Loss: 1.9228 (Acc: 0.3797, F1: 0.3640)
+Epoka 02/10 (5.13s) | Train Loss: 1.3652 (Acc: 0.5236) | Val Loss: 1.0183 (Acc: 0.6490, F1: 0.6465)
+Epoka 04/10 (5.06s) | Train Loss: 0.5234 (Acc: 0.8197) | Val Loss: 0.8729 (Acc: 0.7237, F1: 0.7224)
+Epoka 06/10 (5.10s) | Train Loss: 0.2200 (Acc: 0.9270) | Val Loss: 1.0514 (Acc: 0.7307, F1: 0.7292)
+Epoka 08/10 (5.86s) | Train Loss: 0.1133 (Acc: 0.9619) | Val Loss: 1.3065 (Acc: 0.7330, F1: 0.7321)
+Epoka 10/10 (6.05s) | Train Loss: 0.0838 (Acc: 0.9725) | Val Loss: 1.2977 (Acc: 0.7487, F1: 0.7477)
+
+### 2C
+
+![](plots/2c.png)
+
 ---
 
 Wykorzystanie generatywnej sztucznej inteligencji w ramach zadania ogranicało się głównie do wygenerowania kodu tworzącego wykresy oraz liczącego metryki a także naprawy błędów wykorzystania biblioteki pytorch.

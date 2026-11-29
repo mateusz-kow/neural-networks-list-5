@@ -20,7 +20,7 @@ uv run prek run --all-files
 ### Run the project
 
 ```bash
-uv run main
+uv run part1 # or part2
 ```
 
 ### Generate the PDF report
