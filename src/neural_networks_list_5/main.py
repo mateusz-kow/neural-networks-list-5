@@ -1,5 +1,3 @@
-# PART 1
-
 import time
 import matplotlib.pyplot as plt
 import torch
@@ -193,30 +191,68 @@ def train_cnn_experiment(
     return history, model
 
 
-def plot_histories(histories: dict, title: str):
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-    for name, hist in histories.items():
-        axes[0].plot(hist["val_acc"], label=f"{name} (max: {max(hist['val_acc']):.3f})")
-        axes[1].plot(hist["val_loss"], label=name)
+def plot_histories(histories: dict, title: str, save_path: str | None = None):
+    fig, axes = plt.subplots(1, 2, figsize=(15, 5.5))
 
-    axes[0].set_title(f"{title} - Validation Accuracy")
+    for name, hist in histories.items():
+        epochs = range(1, len(hist["val_acc"]) + 1)
+
+        # Walidacja: linia ciągła (zapisujemy obiekt linii, aby pobrać jej kolor)
+        (line_acc,) = axes[0].plot(
+            epochs,
+            hist["val_acc"],
+            linestyle="-",
+            linewidth=2,
+            label=f"{name} [Val] (max: {max(hist['val_acc']):.3f})",
+        )
+        # Trening: ten sam kolor, linia przerywana
+        axes[0].plot(
+            epochs,
+            hist["train_acc"],
+            color=line_acc.get_color(),
+            linestyle="--",
+            linewidth=1.5,
+            alpha=0.8,
+            label=f"{name} [Train]",
+        )
+
+        # Analogicznie dla Loss
+        (line_loss,) = axes[1].plot(
+            epochs,
+            hist["val_loss"],
+            linestyle="-",
+            linewidth=2,
+            label=f"{name} [Val] (min: {min(hist['val_loss']):.3f})",
+        )
+        axes[1].plot(
+            epochs,
+            hist["train_loss"],
+            color=line_loss.get_color(),
+            linestyle="--",
+            linewidth=1.5,
+            alpha=0.8,
+            label=f"{name} [Train]",
+        )
+
+    axes[0].set_title(f"{title} - Accuracy (ciągła: Val, przerywana: Train)")
     axes[0].set_xlabel("Epoka")
     axes[0].set_ylabel("Accuracy")
     axes[0].grid(True, alpha=0.3)
-    axes[0].legend()
+    axes[0].legend(fontsize=8)
 
-    axes[1].set_title(f"{title} - Validation Loss")
+    axes[1].set_title(f"{title} - Loss (ciągła: Val, przerywana: Train)")
     axes[1].set_xlabel("Epoka")
     axes[1].set_ylabel("Loss")
     axes[1].grid(True, alpha=0.3)
-    axes[1].legend()
+    axes[1].legend(fontsize=8)
 
     plt.tight_layout()
+    if save_path:
+        plt.savefig(save_path, dpi=150, bbox_inches="tight")
     plt.show()
 
 
 def main():
-    # PART 2
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Aktywne urządzenie: {device}")
     if device.type == "cuda":
@@ -224,68 +260,61 @@ def main():
 
     train_loader, val_loader, test_loader = get_cifar10_loaders(batch_size=128)
 
-    # PART 3
     # =========================================================================
     # CZĘŚĆ 1A: Badanie architektury
     # =========================================================================
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Aktywne urządzenie: {device}")
-    if device.type == "cuda":
-        print(f"Model GPU: {torch.cuda.get_device_name(0)}")
-
-    if torch.cuda.is_available():
-        torch.backends.cudnn.benchmark = True
-
-    arch_configs = {
-        "1. Mała CNN (2 warstwy: 16->32, k=3)": ConfigurableCNN(channels=[16, 32], kernel_size=3),
-        "2. Głębsza CNN (3 warstwy: 32->64->128, k=3)": ConfigurableCNN(channels=[32, 64, 128], kernel_size=3),
-        "3. Szeroka CNN (3 warstwy: 64->128->256, k=3)": ConfigurableCNN(channels=[64, 128, 256], kernel_size=3),
-        "4. Większy filtr (3 warstwy: 32->64->128, k=5)": ConfigurableCNN(channels=[32, 64, 128], kernel_size=5),
+    arch_factories = {
+        "1. Mała CNN (2 warstwy: 16->32, k=3)": lambda: ConfigurableCNN(channels=[16, 32], kernel_size=3),
+        "2. Głębsza CNN (3 warstwy: 32->64->128, k=3)": lambda: ConfigurableCNN(channels=[32, 64, 128], kernel_size=3),
+        "3. Szeroka CNN (3 warstwy: 64->128->256, k=3)": lambda: ConfigurableCNN(channels=[64, 128, 256], kernel_size=3),
+        "4. Większy filtr (3 warstwy: 32->64->128, k=5)": lambda: ConfigurableCNN(channels=[32, 64, 128], kernel_size=5),
     }
 
     arch_histories = {}
-    for name, net in arch_configs.items():
+    for name, build_net in arch_factories.items():
         torch.manual_seed(42)
         torch.cuda.manual_seed(42)
+        net = build_net()
         hist, _ = train_cnn_experiment(name, net, train_loader, val_loader, epochs=25, lr=1e-3, weight_decay=0.0)
         arch_histories[name] = hist
 
-    plot_histories(arch_histories, "Część 1A: Architektura")
+    plot_histories(arch_histories, "Część 1A: Architektura", save_path="plots/1a.png")
 
-    # PART 4
     # =========================================================================
     # CZĘŚĆ 1B: Techniki regularyzacji
     # =========================================================================
-    torch.manual_seed(42)
-    torch.cuda.manual_seed(42)
-    reg_configs = {
+    reg_factories = {
         "Baza (Overfit: 64->128->256)": (
-            ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=False, dropout_p=0.0),
+            lambda: ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=False, dropout_p=0.0),
             0.0,
         ),
         "+ Dropout (0.5)": (
-            ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=False, dropout_p=0.5),
+            lambda: ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=False, dropout_p=0.5),
             0.0,
         ),
         "+ AdamW (weight_decay=1e-2)": (
-            ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=False, dropout_p=0.0),
+            lambda: ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=False, dropout_p=0.0),
             1e-2,
         ),
         "+ BatchNorm2d": (
-            ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=True, dropout_p=0.0),
+            lambda: ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=True, dropout_p=0.0),
             0.0,
         ),
         "Wszystko razem (BN + Dropout 0.4 + AdamW)": (
-            ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=True, dropout_p=0.4),
+            lambda: ConfigurableCNN(channels=[64, 128, 256], kernel_size=3, use_batchnorm=True, dropout_p=0.4),
             1e-2,
         ),
     }
 
     reg_histories = {}
     best_overall_model = None
+    best_overall_name = ""
     best_overall_val = 0.0
 
-    for name, (net, wd) in reg_configs.items():
+    for name, (build_net, wd) in reg_factories.items():
+        torch.manual_seed(42)
+        torch.cuda.manual_seed(42)
+        net = build_net()
         hist, trained_net = train_cnn_experiment(
             name, net, train_loader, val_loader, epochs=25, lr=1e-3, weight_decay=wd
         )
@@ -294,16 +323,22 @@ def main():
         if max_val > best_overall_val:
             best_overall_val = max_val
             best_overall_model = trained_net
+            best_overall_name = name
 
-    plot_histories(reg_histories, "Część 1B: Regularyzacja")
+    plot_histories(reg_histories, "Część 1B: Regularyzacja", save_path="plots/1b.png")
 
-    # PART 5
+    # =========================================================================
+    # Ocena najlepszego modelu na zbiorze testowym
+    # =========================================================================
     torch.manual_seed(42)
     torch.cuda.manual_seed(42)
     test_loss, test_acc, test_f1 = evaluate(best_overall_model, test_loader, nn.CrossEntropyLoss(), device)
-    print(f"\n>>> WYNIK NA ZBIORZE TESTOWYM (Najlepsza CNN): Loss={test_loss:.4f}, Acc={test_acc:.4f}, F1={test_f1:.4f}")
+    print(
+        f"\n>>> WYNIK NA ZBIORZE TESTOWYM [{best_overall_name} | Val Acc={best_overall_val:.4f}]: "
+        f"Loss={test_loss:.4f}, Acc={test_acc:.4f}, F1={test_f1:.4f}"
+    )
     torch.save(best_overall_model.state_dict(), "best_cnn.pth")
-    print("Zapisano najepszy model")
+    print("Zapisano najlepszy model")
 
 
 if __name__ == "__main__":
