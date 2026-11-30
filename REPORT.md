@@ -50,7 +50,7 @@ Nawet najmniejsza przetestowana sieć CNN okazał się być znacznie lepsza od b
 #### Logi
 
 ```text
---- Eksperyment: 1. Mała CNN (2 warstwy: 16->32, k=3) | Urządzenie: cuda ---
+--- Eksperyment: 1. Mała CNN (2 warstwy: 16->32, k=3)
 Epoka 01/25 (1.29s) | Train Loss: 1.4484 (Acc: 0.4795) | Val Loss: 1.2046 (Acc: 0.5720, F1: 0.5604)
 Epoka 05/25 (1.19s) | Train Loss: 0.7448 (Acc: 0.7366) | Val Loss: 0.8675 (Acc: 0.6940, F1: 0.6918)
 Epoka 10/25 (1.45s) | Train Loss: 0.3360 (Acc: 0.8848) | Val Loss: 0.9706 (Acc: 0.7096, F1: 0.7081)
@@ -60,7 +60,7 @@ Epoka 25/25 (1.18s) | Train Loss: 0.0358 (Acc: 0.9884) | Val Loss: 2.2340 (Acc: 
 ```
 
 ```text
---- Eksperyment: 2. Głębsza CNN (3 warstwy: 32->64->128, k=3) | Urządzenie: cuda ---
+--- Eksperyment: 2. Głębsza CNN (3 warstwy: 32->64->128, k=3)
 Epoka 01/25 (2.01s) | Train Loss: 1.4425 (Acc: 0.4737) | Val Loss: 1.1587 (Acc: 0.5914, F1: 0.5828)
 Epoka 05/25 (2.00s) | Train Loss: 0.5917 (Acc: 0.7925) | Val Loss: 0.7287 (Acc: 0.7510, F1: 0.7516)
 Epoka 10/25 (2.00s) | Train Loss: 0.2015 (Acc: 0.9294) | Val Loss: 0.8862 (Acc: 0.7616, F1: 0.7585)
@@ -70,7 +70,7 @@ Epoka 25/25 (2.01s) | Train Loss: 0.0558 (Acc: 0.9810) | Val Loss: 1.7444 (Acc: 
 ```
 
 ```text
---- Eksperyment: 3. Szeroka CNN (3 warstwy: 64->128->256, k=3) | Urządzenie: cuda ---
+--- Eksperyment: 3. Szeroka CNN (3 warstwy: 64->128->256, k=3)
 Epoka 01/25 (3.83s) | Train Loss: 1.3576 (Acc: 0.5097) | Val Loss: 1.0259 (Acc: 0.6450, F1: 0.6376)
 Epoka 05/25 (3.83s) | Train Loss: 0.4318 (Acc: 0.8508) | Val Loss: 0.7263 (Acc: 0.7686, F1: 0.7678)
 Epoka 10/25 (3.73s) | Train Loss: 0.1003 (Acc: 0.9649) | Val Loss: 1.0382 (Acc: 0.7696, F1: 0.7677)
@@ -80,7 +80,7 @@ Epoka 25/25 (3.79s) | Train Loss: 0.0554 (Acc: 0.9819) | Val Loss: 1.8094 (Acc: 
 ```
 
 ```text
---- Eksperyment: 4. Większy filtr (3 warstwy: 32->64->128, k=5) | Urządzenie: cuda ---
+--- Eksperyment: 4. Większy filtr (3 warstwy: 32->64->128, k=5)
 Epoka 01/25 (3.39s) | Train Loss: 1.4535 (Acc: 0.4728) | Val Loss: 1.1839 (Acc: 0.5822, F1: 0.5745)
 Epoka 05/25 (3.40s) | Train Loss: 0.5161 (Acc: 0.8188) | Val Loss: 0.7790 (Acc: 0.7414, F1: 0.7417)
 Epoka 10/25 (3.46s) | Train Loss: 0.1345 (Acc: 0.9520) | Val Loss: 1.1915 (Acc: 0.7466, F1: 0.7459)
@@ -99,7 +99,7 @@ Najgorzej sam w sobie zadziałał AdamW, natomaist BatchNorm2d oraz Dropout okaz
 
 #### Logi
 ```text
---- Eksperyment: Baza (Overfit: 64->128->256) | Urządzenie: cuda ---
+--- Eksperyment: Baza (Overfit: 64->128->256)
 Epoka 01/25 (3.73s) | Train Loss: 1.3804 (Acc: 0.5013) | Val Loss: 1.0991 (Acc: 0.6178, F1: 0.6070)
 Epoka 05/25 (3.73s) | Train Loss: 0.4635 (Acc: 0.8373) | Val Loss: 0.6950 (Acc: 0.7642, F1: 0.7607)
 Epoka 10/25 (3.82s) | Train Loss: 0.1120 (Acc: 0.9601) | Val Loss: 1.0419 (Acc: 0.7656, F1: 0.7617)
@@ -109,7 +109,7 @@ Epoka 25/25 (3.71s) | Train Loss: 0.0353 (Acc: 0.9876) | Val Loss: 1.9539 (Acc: 
 ```
 
 ```text
---- Eksperyment: + Dropout (0.5) | Urządzenie: cuda ---
+--- Eksperyment: + Dropout (0.5)
 Epoka 01/25 (3.75s) | Train Loss: 1.4951 (Acc: 0.4560) | Val Loss: 1.1326 (Acc: 0.5990, F1: 0.5947)
 Epoka 05/25 (3.85s) | Train Loss: 0.6579 (Acc: 0.7724) | Val Loss: 0.6836 (Acc: 0.7654, F1: 0.7634)
 Epoka 10/25 (3.72s) | Train Loss: 0.3317 (Acc: 0.8806) | Val Loss: 0.7448 (Acc: 0.7744, F1: 0.7721)
@@ -119,7 +119,7 @@ Epoka 25/25 (3.82s) | Train Loss: 0.1138 (Acc: 0.9599) | Val Loss: 1.1744 (Acc: 
 ```
 
 ```text
---- Eksperyment: + AdamW (weight_decay=1e-2) | Urządzenie: cuda ---
+--- Eksperyment: + AdamW (weight_decay=1e-2)
 Epoka 01/25 (3.77s) | Train Loss: 1.3564 (Acc: 0.5107) | Val Loss: 1.0083 (Acc: 0.6438, F1: 0.6341)
 Epoka 05/25 (3.74s) | Train Loss: 0.4152 (Acc: 0.8555) | Val Loss: 0.6960 (Acc: 0.7656, F1: 0.7660)
 Epoka 10/25 (3.84s) | Train Loss: 0.0827 (Acc: 0.9710) | Val Loss: 1.0730 (Acc: 0.7772, F1: 0.7753)
@@ -129,7 +129,7 @@ Epoka 25/25 (3.73s) | Train Loss: 0.0370 (Acc: 0.9874) | Val Loss: 1.6895 (Acc: 
 ```
 
 ```text
---- Eksperyment: + BatchNorm2d | Urządzenie: cuda ---
+--- Eksperyment: + BatchNorm2d
 Epoka 01/25 (4.23s) | Train Loss: 1.2770 (Acc: 0.5383) | Val Loss: 1.0531 (Acc: 0.6306, F1: 0.6192)
 Epoka 05/25 (4.32s) | Train Loss: 0.4789 (Acc: 0.8319) | Val Loss: 0.6837 (Acc: 0.7734, F1: 0.7719)
 Epoka 10/25 (4.26s) | Train Loss: 0.1422 (Acc: 0.9511) | Val Loss: 0.8764 (Acc: 0.7776, F1: 0.7787)
@@ -139,7 +139,7 @@ Epoka 25/25 (4.28s) | Train Loss: 0.0397 (Acc: 0.9867) | Val Loss: 1.1735 (Acc: 
 ```
 
 ```text
---- Eksperyment: Wszystko razem (BN + Dropout 0.4 + AdamW) | Urządzenie: cuda ---
+--- Eksperyment: Wszystko razem (BN + Dropout 0.4 + AdamW)
 Epoka 01/25 (4.27s) | Train Loss: 1.4435 (Acc: 0.4758) | Val Loss: 1.1514 (Acc: 0.5974, F1: 0.5973)
 Epoka 05/25 (4.24s) | Train Loss: 0.7062 (Acc: 0.7537) | Val Loss: 0.8050 (Acc: 0.7360, F1: 0.7375)
 Epoka 10/25 (4.24s) | Train Loss: 0.4193 (Acc: 0.8533) | Val Loss: 0.7124 (Acc: 0.7704, F1: 0.7694)
@@ -154,10 +154,17 @@ Loss=0.8669, Acc=0.7966, F1=0.7987
 
 ## Część 2: Transfer Learning i wyjaśnialność modeli
 
-### 2A
+### 2A. Strategie dotrenowywania
 
 ![](plots/2a.png)
 
+#### Wnioski
+
+Najgorsze okazało się być ograniczaie samego zamrożenia. Niebieska linia na wkresie wyraźnie odstje od reszty. Pozostałe porównywane strategie dotrenowywania nastomiast zdają się zbiegać do tych samych wartości `Acc` i `Loss`. Najlepiej zaprezentował się `Diff LR + Warmup`, który najszybciej zbliżył się do końcowych wartości.
+
+#### Logi
+
+```text
 --- Eksperyment: 1. ResNet18 - Frozen backbone | Arch: resnet18 | Strategia: frozen ---
 
 Epoka 01/10 (34.18s) | Train Loss: 1.0886 (Acc: 0.6435) | Val Loss: 0.7089 (Acc: 0.7663, F1: 0.7629)
@@ -166,8 +173,9 @@ Epoka 04/10 (33.68s) | Train Loss: 0.6540 (Acc: 0.7736) | Val Loss: 0.6182 (Acc:
 Epoka 06/10 (33.61s) | Train Loss: 0.6113 (Acc: 0.7898) | Val Loss: 0.5802 (Acc: 0.8043, F1: 0.8037)
 Epoka 08/10 (33.78s) | Train Loss: 0.5774 (Acc: 0.8002) | Val Loss: 0.5843 (Acc: 0.7963, F1: 0.7952)
 Epoka 10/10 (33.62s) | Train Loss: 0.5582 (Acc: 0.8069) | Val Loss: 0.5879 (Acc: 0.7977, F1: 0.7989)
+```
 
-
+```text
 --- Eksperyment: 2. ResNet18 - Two-stage unfreeze | Arch: resnet18 | Strategia: two_stage ---
 
 Epoka 01/10 (32.78s) | Train Loss: 1.0886 (Acc: 0.6435) | Val Loss: 0.7089 (Acc: 0.7663, F1: 0.7629)
@@ -177,8 +185,9 @@ Epoka 04/10 (55.93s) | Train Loss: 0.4017 (Acc: 0.8669) | Val Loss: 0.2647 (Acc:
 Epoka 06/10 (53.28s) | Train Loss: 0.0633 (Acc: 0.9798) | Val Loss: 0.2828 (Acc: 0.9143, F1: 0.9139)
 Epoka 08/10 (53.28s) | Train Loss: 0.0552 (Acc: 0.9812) | Val Loss: 0.3433 (Acc: 0.9080, F1: 0.9074)
 Epoka 10/10 (53.32s) | Train Loss: 0.0366 (Acc: 0.9871) | Val Loss: 0.3026 (Acc: 0.9243, F1: 0.9238)
+```
 
-
+```text
 --- Eksperyment: 3. ResNet18 - Diff LR + Warmup | Arch: resnet18 | Strategia: diff_lr_warmup ---
 
 Epoka 01/10 (53.18s) | Train Loss: 1.3476 (Acc: 0.5887) | Val Loss: 0.6075 (Acc: 0.8220, F1: 0.8199)
@@ -187,8 +196,9 @@ Epoka 04/10 (52.57s) | Train Loss: 0.0912 (Acc: 0.9701) | Val Loss: 0.3760 (Acc:
 Epoka 06/10 (52.80s) | Train Loss: 0.0549 (Acc: 0.9818) | Val Loss: 0.3037 (Acc: 0.9207, F1: 0.9199)
 Epoka 08/10 (52.04s) | Train Loss: 0.0557 (Acc: 0.9817) | Val Loss: 0.3249 (Acc: 0.9113, F1: 0.9106)
 Epoka 10/10 (52.21s) | Train Loss: 0.0301 (Acc: 0.9903) | Val Loss: 0.3575 (Acc: 0.9167, F1: 0.9161)
+```
 
-
+```text
 --- Eksperyment: 4. MobileNetV3 - Diff LR + Warmup | Arch: mobilenet_v3_small | Strategia: diff_lr_warmup ---
 
 Epoka 01/10 (35.76s) | Train Loss: 1.5948 (Acc: 0.5610) | Val Loss: 1.2186 (Acc: 0.6780, F1: 0.6688)
@@ -197,11 +207,19 @@ Epoka 04/10 (33.39s) | Train Loss: 0.1632 (Acc: 0.9463) | Val Loss: 0.2383 (Acc:
 Epoka 06/10 (34.14s) | Train Loss: 0.0656 (Acc: 0.9786) | Val Loss: 0.2708 (Acc: 0.9183, F1: 0.9180)
 Epoka 08/10 (34.66s) | Train Loss: 0.0329 (Acc: 0.9899) | Val Loss: 0.2955 (Acc: 0.9203, F1: 0.9198)
 Epoka 10/10 (34.44s) | Train Loss: 0.0205 (Acc: 0.9939) | Val Loss: 0.3243 (Acc: 0.9197, F1: 0.9199)
+```
 
-### 2B
+### 2B. Wpływ rozdzielczości wejścia dla ResNet18
 
 ![](plots/2b.png)
 
+#### Wnioski
+
+Przeskalowane wejście rzędu `224 x 224` okazuje się być zdecydowanie lepsze od natywnego wejścia `32 x 32`, ponieważ sieć `ResNet18` Wyciąga z niej większą ilość szczegółów.
+
+#### Logi
+
+```text
 --- Eksperyment: ResNet18 (32x32, bez przeskalowania) | Arch: resnet18 | Strategia: diff_lr_warmup ---
 
 Epoka 01/10 (7.29s) | Train Loss: 2.1775 (Acc: 0.2165) | Val Loss: 1.9228 (Acc: 0.3797, F1: 0.3640)
@@ -210,17 +228,23 @@ Epoka 04/10 (5.06s) | Train Loss: 0.5234 (Acc: 0.8197) | Val Loss: 0.8729 (Acc: 
 Epoka 06/10 (5.10s) | Train Loss: 0.2200 (Acc: 0.9270) | Val Loss: 1.0514 (Acc: 0.7307, F1: 0.7292)
 Epoka 08/10 (5.86s) | Train Loss: 0.1133 (Acc: 0.9619) | Val Loss: 1.3065 (Acc: 0.7330, F1: 0.7321)
 Epoka 10/10 (6.05s) | Train Loss: 0.0838 (Acc: 0.9725) | Val Loss: 1.2977 (Acc: 0.7487, F1: 0.7477)
+```
 
->>> TEST ResNet18 (32x32):  Loss=1.3707, Acc=0.7285, F1=0.7249
->>> TEST ResNet18 (224x224): Loss=0.3119, Acc=0.9200, F1=0.9197
+#### Finalny wynik na zbiorze testowym
 
-### 2C
+TEST ResNet18 (32x32):  Loss=1.3707, Acc=0.7285, F1=0.7249
+TEST ResNet18 (224x224): Loss=0.3119, Acc=0.9200, F1=0.9197
+
+### 2C. Wyjaśnialność modelu z biblioteką Captum
 
 ![](plots/2c.png)
+
+#### Wnioski
+
+Najlepszy do analizy rozumowania modelu jest wykres occulsion, natomaist wygenerowanie jego trwa najdłużej. Najgorzej wypada wykres SmoothGrad, ponieważ ciężko z niego cokolwiek wyczytać.
+
+Na poprawnych predykcjach (koń, żaba, pies) GradCAM i Occlusion skupiają się precyzyjnie na zwierzęciu. W błędnych przypadkach model myli się przez brak szerszego kontekstu: zbliżenie na pysk psa klasyfikuje jako kota, czarnego zwiniętego kota na krześle jako ptaka, a zbliżenie na głowę konia w uprzęży również jako ptaka.
 
 ---
 
 Wykorzystanie generatywnej sztucznej inteligencji w ramach zadania ogranicało się głównie do wygenerowania kodu tworzącego wykresy oraz liczącego metryki a także naprawy błędów wykorzystania biblioteki pytorch.
-
-
-opisać jako proces jak wygląda eliminowanie różnic implementacyjnych
